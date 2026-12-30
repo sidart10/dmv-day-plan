@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="noindex, nofollow">
+  <title>DMV + SFMTA Game Plan · Thu Dec 31, 2026</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --glass: rgba(28, 28, 30, 0.78);
+      --glass-elevated: rgba(44, 44, 46, 0.58);
+      --border: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --text: #FFFFFF;
+      --text-2: rgba(235, 235, 245, 0.72);
+      --text-3: rgba(235, 235, 245, 0.48);
+      --green: #30D158;
+      --green-soft: rgba(48, 209, 88, 0.14);
+      --green-border: rgba(48, 209, 88, 0.38);
+      --red: #FF453A;
+      --red-soft: rgba(255, 69, 58, 0.14);
+      --red-border: rgba(255, 69, 58, 0.38);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding: max(18px, env(safe-area-inset-top)) 16px max(44px, env(safe-area-inset-bottom));
+      background:
+        radial-gradient(600px 300px at 50% -120px, rgba(255, 255, 255, 0.08), transparent 70%),
+        #000000;
+    }
+
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+    }
+
+    .card-red {
+      border-color: var(--red-border);
+      background: linear-gradient(180deg, rgba(255, 69, 58, 0.10), rgba(28, 28, 30, 0.84));
+    }
+
+    .card-green {
+      border-color: var(--green-border);
+      background: linear-gradient(180deg, rgba(48, 209, 88, 0.09), rgba(28, 28, 30, 0.84));
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 18px 16px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text-2);
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 4px 0 0;
+      font-size: 26px;
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .submeta {
+      font-size: 13px;
+      color: var(--text-2);
+      margin-top: 4px;
+    }
+
+    /* Progress Ring */
+    .ring-wrap {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+    }
+    .ring-wrap svg {
+      transform: rotate(-90deg);
+      width: 64px;
+      height: 64px;
+      display: block;
+    }
+    .ring-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .ring-num {
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .ring-cap {
+      font-size: 9px;
+      color: var(--text-3);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .pill-green {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: var(--green);
+    }
+    .pill-red {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+      color: var(--red);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .sec-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .sec-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      white-space: nowrap;
+    }
+    .sec-badge.green {
+      color: var(--green);
+      background: var(--green-soft);
+      border-color: var(--green-border);
+    }
+    .sec-badge.red {
+      color: var(--red);
+      background: var(--red-soft);
+      border-color: var(--red-border);
+    }
+
+    /* Action rows */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 560px) {
+      .split-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .mini-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px;
+      background: rgba(255, 255, 255, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mini-card.red {
+      border-color: var(--red-border);
+      background: rgba(255, 69, 58, 0.08);
+    }
+    .mini-card h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .price {
+      font-variant-numeric: tabular-nums;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .mini-p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-2);
+    }
+    .mini-p strong { color: var(--text); }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+      font-family: var(--font);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: #FFFFFF;
+      color: #000000;
+      border-color: #FFFFFF;
+    }
+    .btn-green {
+      background: var(--green);
+      color: #000000;
+      border-color: var(--green);
+    }
+    .btn-grow { flex: 1 1 auto; }
+
+    /* Checklist */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      cursor: pointer;
+      user-select: none;
+      min-height: 46px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .check-item input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.34);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .check-box svg {
+      width: 13px;
+      height: 13px;
+      stroke: #000000;
+      stroke-width: 2.8;
+      opacity: 0;
+      transform: scale(0.7);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+    .check-item.done {
+      border-color: var(--green-border);
+      background: var(--green-soft);
+    }
+    .check-item.done .check-box {
+      background: var(--green);
+      border-color: var(--green);
+    }
+    .check-item.done .check-box svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .check-item.done .check-main {
+      color: var(--text-2);
+      text-decoration: line-through;
+    }
+    .check-body {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+      min-width: 0;
+    }
+    .check-main {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .check-sub {
+      font-size: 12px;
+      color: var(--text-2);
+    }
+    .check-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--green-border);
+      color: var(--green);
+      background: var(--green-soft);
+      white-space: nowrap;
+      align-self: center;
+    }
+    .check-tag.warn {
+      border-color: var(--red-border);
+      color: var(--red);
+      background: var(--red-soft);
+    }
+
+    /* Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+    .tl-row {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .tl-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .tl-time {
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+      padding-top: 2px;
+    }
+    .tl-dur {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text-2);
+    }
+    .tl-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+    .tl-desc {
+      font-size: 13px;
+      color: var(--text-2);
+      margin: 0;
+    }
+    .tl-desc strong { color: var(--text); }
+
+    .script-box {
+      margin-top: 10px;
+      padding: 12px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: var(--text);
+    }
+    .script-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .verify-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    @media (min-width: 520px) {
+      .verify-strip { grid-template-columns: repeat(4, 1fr); }
+    }
+    .v-pill {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.03);
+      text-align: center;
+    }
+
+    /* Stops ladder */
+    .stop-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .stop-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      background: rgba(255, 255, 255, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .stop-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .stop-rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-right: 8px;
+    }
+    .stop-name-row {
+      display: flex;
+      align-items: center;
+    }
+    .stop-name {
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+    .stop-meta {
+      font-size: 12.5px;
+      color: var(--text-2);
+    }
+    .stop-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .reset-link {
+      background: none;
+      border: none;
+      color: var(--text-3);
+      font-size: 12px;
+      padding: 6px 8px;
+      cursor: pointer;
+      font-family: var(--font);
+    }
+    .reset-link:hover { color: var(--text-2); }
+
+    footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-3);
+      padding: 4px 8px 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <!-- 1. HERO -->
+    <section class="card hero">
+      <div class="hero-top">
+        <div>
+          <div class="eyebrow">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Thu, Dec 31, 2026
+          </div>
+          <h1>DMV + SFMTA Game Plan</h1>
+          <div class="submeta">Conf ending 4953 (see Calendar / printed sheet #01) · white Tesla · plate ending 628</div>
+        </div>
+        <div class="ring-wrap" aria-label="Prep progress">
+          <svg viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="5"/>
+            <circle id="ringArc" cx="32" cy="32" r="26" fill="none" stroke="#30D158" stroke-width="5"
+              stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="163.36"/>
+          </svg>
+          <div class="ring-label">
+            <span class="ring-num" id="ringNum">0/8</span>
+            <span class="ring-cap">Ready</span>
+          </div>
+        </div>
+      </div>
+      <div class="pills">
+        <span class="pill">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+          Leave 1:30 PM
+        </span>
+        <span class="pill">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Appt 2:20 PM
+        </span>
+        <span class="pill pill-red">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+          Fix-It Due Jan 13
+        </span>
+        <span class="pill">Sanitized Public Copy</span>
+      </div>
+    </section>
+
+    <!-- 2. DO TODAY -->
+    <section class="card">
+      <div class="sec-head">
+        <span class="sec-title">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.9 4.9 2.8 2.8"/><path d="m16.3 16.3 2.8 2.8"/><path d="M2 12h4"/><path d="M18 12h4"/></svg>
+          Do Today
+        </span>
+        <span class="sec-badge">Before Thu</span>
+      </div>
+      <div class="split-grid">
+        <div class="mini-card red">
+          <h3>
+            <span>STOP · Front Plate</span>
+            <span class="price" style="color:var(--red)">$117 → $10</span>
+          </h3>
+          <p class="mini-p"><strong>Do NOT pay $117 today.</strong> (Citation ending 9694, V5200). Paying full bail closes the ticket and forces a slow manual refund. Due <strong>Wed Jan 13, 2027</strong> with <strong>$0 late fees</strong> right now — get signed first, then pay $10.</p>
+          <span class="sec-badge red" style="align-self:flex-start">Wait for sign-off</span>
+        </div>
+
+        <div class="mini-card">
+          <h3>
+            <span>Pay · Grades Ticket</span>
+            <span class="price">$48.00</span>
+          </h3>
+          <p class="mini-p">(Citation ending 9683, TRCT 2.35). <strong>Very unlikely to be reverted</strong> — Rincon Hill grade, SFMTA normally photographs wheels. Select <strong>ONLY the $48 ticket</strong>. Phone: $2 card fee · Online: $0 e-check / $2 card.</p>
+          <div class="btn-row">
+            <a class="btn btn-grow" href="tel:+14157013099">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              415-701-3099
+            </a>
+            <a class="btn" href="tel:+18005317357">800-531-7357</a>
+            <a class="btn btn-primary btn-grow" href="https://wmq.etimspayments.com/pbw/include/sanfrancisco/input.jsp" target="_blank" rel="noopener">
+              Pay Online
+              <svg class="icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. GRAB-AND-GO CHECKLIST -->
+    <section class="card">
+      <div class="sec-head">
+        <span class="sec-title">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Grab-and-Go Bag &amp; Car
+        </span>
+        <button class="reset-link" type="button" id="resetChecks">Reset</button>
+      </div>
+      <div class="checklist" id="checklist">
+        <label class="check-item">
+          <input type="checkbox" data-id="c1">
+          <span class="check-box"><svg viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span class="check-body">
+            <span class="check-main">35-page DMV renewal packet</span>
+            <span class="check-sub">Sheets 00–07 (checklist, conf, courtesy notice, I-94, I-797A, residency proofs)</span>
+          </span>
+          <span class="check-tag">Printed</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-id="c2">
+          <span class="check-box"><svg viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span class="check-body">
+            <span class="check-main">3-page SFMTA Fix-It packet</span>
+            <span class="check-sub">Action sheet (09), pre-filled Proof of Correction (08), blank backup (08b)</span>
+          </span>
+          <span class="check-tag">Printed</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-id="c3">
+          <span class="check-box"><svg viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span class="check-body">
+            <span class="check-main">Original Valid Passport (H-1B stamp)</span>
+            <span class="check-sub">Required original for REAL ID / legal presence</span>
+          </span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-id="c4">
+          <span class="check-box"><svg viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span class="check-body">
+            <span class="check-main">Original I-797A Approval Notice</span>
+            <span class="check-sub">Bring physical original alongside the printed copy</span>
+          </span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-id="c5">
+          <span class="check-box"><svg viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span class="check-body">
+            <span class="check-main">Current CA Driver’s License + SSN</span>
+            <span class="check-sub">Card or memorized SSN for REAL ID application</span>
+          </span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-id="c6">
+          <span class="check-box"><svg viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span class="check-body">
+            <span class="check-main">Original Mailed SFMTA Notice + Registration</span>
+            <span class="check-sub">Citation ending 9694 mailed notice &amp; current vehicle registration card</span>
+          </span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-id="c7">
+          <span class="check-box"><svg viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span class="check-body">
+            <span class="check-main">Debit/Credit Card + Black Pen</span>
+            <span class="check-sub">For any DMV fee + officer/verifier signature on the form</span>
+          </span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-id="c8">
+          <span class="check-box"><svg viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span class="check-body">
+            <span class="check-main">Front plate mounted on front bumper</span>
+            <span class="check-sub">Must be physically attached outside — dashboard does NOT count</span>
+          </span>
+          <span class="check-tag warn">Car Check</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 4. THU DEC 31 TIMELINE -->
+    <section class="card">
+      <div class="sec-head">
+        <span class="sec-title">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+          Thu Dec 31 Timeline
+        </span>
+        <span class="sec-badge">NYE · Open</span>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-row">
+          <div class="tl-time">1:15 PM<br><span class="tl-dur">15m</span></div>
+          <div>
+            <p class="tl-title">Final Check · Home (SoMa, SF)</p>
+            <p class="tl-desc">Confirm folder, originals, pen, and front plate securely mounted on the Tesla bumper.</p>
+          </div>
+        </div>
+
+        <div class="tl-row">
+          <div class="tl-time">1:30–2:20<br><span class="tl-dur">50m buffer</span></div>
+          <div>
+            <p class="tl-title">Drive to Oakland Coliseum DMV</p>
+            <p class="tl-desc">~15.5 mi via Bay Bridge + I-880 S. Buffer covers NYE afternoon bridge traffic, parking, and arriving 10m early.</p>
+            <div class="btn-row" style="margin-top:8px">
+              <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=501+85th+Ave,+Oakland,+CA+94621&amp;travelmode=driving" target="_blank" rel="noopener">
+                <svg class="icon" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                Navigate
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-row">
+          <div class="tl-time">2:20–3:30<br><span class="tl-dur">Stop 1</span></div>
+          <div>
+            <p class="tl-title">Oakland Coliseum DMV</p>
+            <p class="tl-desc"><strong>501 85th Ave, Oakland, CA 94621</strong> · Open Dec 31 (8 AM–5 PM) · Closed Fri Jan 1<br>
+            <strong>Part A:</strong> License Renewal / REAL ID — hand over passport, CBP I-94, I-797A, 2 residency proofs (+ backup).<br>
+            <strong>Part B:</strong> Ask right after renewal finishes using the script below.</p>
+            <div class="script-box" id="dmvScript">“I also have a California CVC 5200 front license plate fix-it citation from SFMTA. SFMTA’s Proof of Correction form explicitly accepts an authorized DMV employee’s verification and signature — is there a DMV verifier or supervisor here who can inspect my mounted front plate and sign this form?”</div>
+            <div class="script-foot">
+              <button class="btn" type="button" data-copy="dmvScript">
+                <svg class="icon" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy DMV Script
+              </button>
+              <span class="sec-badge">Check 4 items below</span>
+            </div>
+            <div class="verify-strip">
+              <div class="v-pill">V5200 + # + Plate</div>
+              <div class="v-pill">Date</div>
+              <div class="v-pill">Signature</div>
+              <div class="v-pill">Badge / ID #</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-row">
+          <div class="tl-time">3:30–4:45<br><span class="tl-dur">45m + 30m</span></div>
+          <div>
+            <p class="tl-title">Return Drive + Optional Fix-It Stop</p>
+            <p class="tl-desc">45m Bay Bridge return + 30m buffer. <strong>If DMV already signed:</strong> go straight home and submit online. <strong>If DMV declined:</strong> follow the Escalation Ladder below.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ESCALATION LADDER -->
+    <section class="card">
+      <div class="sec-head">
+        <span class="sec-title">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Fix-It Sign-Off Ladder
+        </span>
+        <span class="sec-badge">If DMV declines</span>
+      </div>
+
+      <div class="stop-list">
+        <!-- Stop A -->
+        <div class="stop-card">
+          <div class="stop-head">
+            <div class="stop-name-row">
+              <span class="stop-rank">A</span>
+              <div>
+                <div class="stop-name">CHP Oakland Area Office</div>
+                <div class="stop-meta">3601 Telegraph Ave, Oakland, CA 94609 · Mon–Fri 8 AM–5 PM</div>
+              </div>
+            </div>
+          </div>
+          <div class="stop-badges">
+            <span class="sec-badge">~15m from DMV</span>
+            <span class="sec-badge">Way Home (before 4:30)</span>
+            <span class="sec-badge">No Appt</span>
+            <span class="sec-badge red">Closed Jan 1</span>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-grow" href="https://www.google.com/maps/dir/?api=1&amp;destination=3601+Telegraph+Ave,+Oakland,+CA+94609&amp;travelmode=driving" target="_blank" rel="noopener">Maps</a>
+            <a class="btn btn-grow" href="tel:+15104572875">Call (510) 457-2875</a>
+          </div>
+        </div>
+
+        <!-- Stop B -->
+        <div class="stop-card">
+          <div class="stop-head">
+            <div class="stop-name-row">
+              <span class="stop-rank">B</span>
+              <div>
+                <div class="stop-name">SFPD Southern Station</div>
+                <div class="stop-meta">1251 3rd St, San Francisco, CA 94158 · Public Safety Bldg, Mission Bay</div>
+              </div>
+            </div>
+          </div>
+          <div class="stop-badges">
+            <span class="sec-badge green">FREE</span>
+            <span class="sec-badge green">5m from SoMa</span>
+            <span class="sec-badge">Lobby 24/7</span>
+            <span class="sec-badge">Call Ahead</span>
+          </div>
+          <div class="script-box" id="sfpdScript" style="margin-top:2px;font-size:12.5px">“Hi, I have an SFMTA CVC 5200 front license plate fix-it citation. The plate is mounted on my front bumper outside — could an officer verify it and sign my Proof of Correction form?”</div>
+          <div class="btn-row">
+            <a class="btn btn-grow" href="https://www.google.com/maps/dir/?api=1&amp;destination=1251+3rd+St,+San+Francisco,+CA+94158&amp;travelmode=driving" target="_blank" rel="noopener">Maps</a>
+            <a class="btn btn-grow" href="tel:+14155756000">Call (415) 575-6000</a>
+            <button class="btn" type="button" data-copy="sfpdScript">Copy Script</button>
+          </div>
+        </div>
+
+        <!-- Stop C -->
+        <div class="stop-card">
+          <div class="stop-head">
+            <div class="stop-name-row">
+              <span class="stop-rank">C</span>
+              <div>
+                <div class="stop-name">CHP San Francisco Area Office</div>
+                <div class="stop-meta">455 8th St, San Francisco, CA 94103 · Mon–Fri 8 AM–5 PM</div>
+              </div>
+            </div>
+          </div>
+          <div class="stop-badges">
+            <span class="sec-badge">5m from SoMa</span>
+            <span class="sec-badge">Visitor Parking</span>
+            <span class="sec-badge">No Appt</span>
+            <span class="sec-badge red">Closed Jan 1 (Reopens Mon Jan 4)</span>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-grow" href="https://www.google.com/maps/dir/?api=1&amp;destination=455+8th+St,+San+Francisco,+CA+94103&amp;travelmode=driving" target="_blank" rel="noopener">Maps</a>
+            <a class="btn btn-grow" href="tel:+14152765300">Call (415) 276-5300</a>
+          </div>
+        </div>
+
+        <!-- Stop D -->
+        <div class="stop-card">
+          <div class="stop-head">
+            <div class="stop-name-row">
+              <span class="stop-rank">D</span>
+              <div>
+                <div class="stop-name">SFPD Mission Station</div>
+                <div class="stop-meta">630 Valencia St, San Francisco, CA 94110 · After-Hours / Weekend Backup</div>
+              </div>
+            </div>
+          </div>
+          <div class="stop-badges">
+            <span class="sec-badge">Lobby 24/7</span>
+            <span class="sec-badge">Call Ahead</span>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-grow" href="https://www.google.com/maps/dir/?api=1&amp;destination=630+Valencia+St,+San+Francisco,+CA+94110&amp;travelmode=driving" target="_blank" rel="noopener">Maps</a>
+            <a class="btn btn-grow" href="tel:+14155585400">Call (415) 558-5400</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FINAL STEP -->
+    <section class="card card-green">
+      <div class="sec-head">
+        <span class="sec-title">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Final Step Once Signed
+        </span>
+        <span class="sec-badge green">Pay $10 Only</span>
+      </div>
+      <p class="mini-p" style="margin-bottom:12px">
+        Enter <strong>Citation ending 9694</strong>, your name &amp; email → upload a clear photo of the <strong>signed Proof of Correction form</strong> → pay <strong>$10.00</strong> (e-check $0 fee · card $2 fee) → save receipt. Deadline: <strong>Wed Jan 13, 2027</strong> (avoids $45 late fee).
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-green btn-grow" href="https://www.sfmta.com/online-proof-correction-form" target="_blank" rel="noopener">
+          Open sfmta.com/Fixit
+          <svg class="icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <footer>Public link (private IDs masked for safety). Full IDs are in your emailed copy &amp; printed sheets.</footer>
+  </main>
+
+  <script>
+    (() => {
+      const KEY = "dmv_sfmta_plan_20261231_pub_v1";
+      const CIRC = 2 * Math.PI * 26;
+      const inputs = Array.from(document.querySelectorAll('#checklist input[type="checkbox"]'));
+      const arc = document.getElementById('ringArc');
+      const num = document.getElementById('ringNum');
+      let state = {};
+      try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { state = {}; }
+
+      function sync() {
+        let done = 0;
+        inputs.forEach(inp => {
+          const checked = Boolean(state[inp.dataset.id]);
+          inp.checked = checked;
+          inp.closest('.check-item').classList.toggle('done', checked);
+          if (checked) done++;
+        });
+        const total = inputs.length;
+        num.textContent = done + '/' + total;
+        arc.style.strokeDashoffset = String(CIRC * (1 - done / total));
+      }
+
+      inputs.forEach(inp => {
+        inp.addEventListener('change', () => {
+          state[inp.dataset.id] = inp.checked;
+          try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+          sync();
+        });
+      });
+
+      document.getElementById('resetChecks').addEventListener('click', () => {
+        state = {};
+        try { localStorage.removeItem(KEY); } catch {}
+        sync();
+      });
+
+      document.querySelectorAll('[data-copy]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const target = document.getElementById(btn.dataset.copy);
+          const raw = target.textContent.replace(/^[“"]|[”"]$/g, '').trim();
+          const orig = btn.innerHTML;
+          try {
+            await navigator.clipboard.writeText(raw);
+            btn.textContent = 'Copied ✓';
+          } catch {
+            const ta = document.createElement('textarea');
+            ta.value = raw;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+            btn.textContent = 'Copied ✓';
+          }
+          setTimeout(() => { btn.innerHTML = orig; }, 1600);
+        });
+      });
+
+      sync();
+    })();
+  </script>
+</body>
+</html>
